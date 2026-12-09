@@ -22,9 +22,9 @@ from starlette.middleware.cors import CORSMiddleware
 from typing import Optional
 from typing import List
 import traceback
-
-from middleware import ErrorHandlingMiddleware
+#from middleware import ErrorHandlingMiddleware
 import ToposoidCommon as tc
+from ToposoidCommon.ErrorHandlingMiddleware import ErrorHandlingMiddleware
 
 LOG = tc.LogUtils(__name__)
 
