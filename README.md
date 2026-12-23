@@ -21,6 +21,8 @@ docker compose up
 ```
 The first startup takes a long time until docker pull finishes.
 ## Usage
+- Execute the following on the Docker host.
+
 ```bash
 #ex
 TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-language-detector-web/ {print $1}') bash -c "cd /app/toposoid-language-detector-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
@@ -28,6 +30,9 @@ TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /
 ```
 
 ## Output
+```json
+{"lang":"ja_JP"}
+```
 
 ## Note
 * This microservice uses 9016 as the default port.
