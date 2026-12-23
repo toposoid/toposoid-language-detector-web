@@ -8,23 +8,26 @@ This microservice get information from Redis in-memory database. outputs the res
 ## Dependency in toposoid Project
 
 ## Requirements
-* Docker version 20.10.x, or later
-* docker-compose version 1.22.x
+* Docker version 29.4.x, or later
+* docker-compose version 5.1.x
 
 ## Recommended Environment For Standalone
 Required: at least 2GB of RAM
-Required: at least 1.5GB of HDD(Docker Image Size)
+Required: at least 2.06GB of HDD(Docker Image Size)
 
 ## Setup For Standalone
 ```bssh
-docker-compose up
+docker compose up
 ```
 The first startup takes a long time until docker pull finishes.
 ## Usage
 ```bash
 #ex
-curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAst-user", "username":"guest", "roleId":0, "csrfToken":""}' -d '{"sentence": "これは日本語です。"}'  http://localhost:9017/detectLanguage
+TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-language-detector-web/ {print $1}') bash -c "cd /app/toposoid-language-detector-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
+"sentence": "これは日本語です。"}'  http://localhost:9017/detectLanguage
 ```
+
+## Output
 
 ## Note
 * This microservice uses 9016 as the default port.
