@@ -3,7 +3,7 @@ This is a WEB API that works as a microservice within the Toposoid project.
 Toposoid is a knowledge base construction platform.(see [Toposoid　Root Project](https://github.com/toposoid/toposoid.git))
 This microservice get information from Redis in-memory database. outputs the result in JSON.
 
-[![Test And Build](https://github.com/toposoid/toposoid-language-detector-web/actions/workflows/action.yml/badge.svg)](https://github.com/toposoid/toposoid-language-detector-web/actions/workflows/action.yml)
+[![Test And Build](https://github.com/toposoid/toposoid-language-detector-web/actions/workflows/action-main.yml/badge.svg)](https://github.com/toposoid/toposoid-language-detector-web/actions/workflows/action-main.yml)
 
 ## Dependency in toposoid Project
 
@@ -25,7 +25,7 @@ The first startup takes a long time until docker pull finishes.
 
 ```bash
 #ex
-TOKEN=$(docker exec -it $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-language-detector-web/ {print $1}') bash -c "cd /app/toposoid-language-detector-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
+TOKEN=$(docker exec -i $(docker ps --format '{{.ID}}\t{{.Image}}' | awk '$2 ~ /toposoid-language-detector-web/ {print $1}') bash -c "cd /app/toposoid-language-detector-web && ./get_test_token.sh") && curl -X POST -H "Content-Type: application/json" -H 'X_TOPOSOID_TRANSVERSAL_STATE: {"userId":"ossuser", "username":"guest", "roleId":0, "csrfToken":"'$TOKEN'"}' -d '{
 "sentence": "これは日本語です。"}'  http://localhost:9017/detectLanguage
 ```
 
