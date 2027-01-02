@@ -1,15 +1,15 @@
 '''
   Copyright (C) 2025  Linked Ideal LLC.[https://linked-ideal.com/]
- 
+
   This program is free software: you can redistribute it and/or modify
   it under the terms of the GNU Affero General Public License as
   published by the Free Software Foundation, version 3.
- 
+
   This program is distributed in the hope that it will be useful,
   but WITHOUT ANY WARRANTY; without even the implied warranty of
   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   GNU Affero General Public License for more details.
- 
+
   You should have received a copy of the GNU Affero General Public License
   along with this program.  If not, see <http://www.gnu.org/licenses/>.
 '''
@@ -30,7 +30,7 @@ LOG = tc.LogUtils(__name__)
 
 app = FastAPI(
     title="toposoid-language-detector-web",
-    version="0.6-SNAPSHOT"
+    version="0.7"
 )
 app.add_middleware(ErrorHandlingMiddleware)
 
@@ -46,10 +46,10 @@ app.add_middleware(
           summary='Automatically detect the language of a text')
 def detectLanguage(singleSentence:SingleSentence, X_TOPOSOID_TRANSVERSAL_STATE: Optional[str] = Header(None, convert_underscores=False)):
     transversalState = TransversalState.parse_raw(X_TOPOSOID_TRANSVERSAL_STATE.replace("'", "\""))
-    try:        
+    try:
         detectedLanguage:DetectedLanguage = tc.detectLangage(singleSentence.sentence)
-        response = JSONResponse(content=jsonable_encoder(detectedLanguage))        
-        LOG.info(f"Input:{singleSentence.sentence}, Output:{detectedLanguage.lang}", transversalState) 
+        response = JSONResponse(content=jsonable_encoder(detectedLanguage))
+        LOG.info(f"Input:{singleSentence.sentence}, Output:{detectedLanguage.lang}", transversalState)
         LOG.info(f"Lang Detection completed.", transversalState)
         return response
     except Exception as e:
@@ -61,9 +61,9 @@ def detectLanguage(singleSentence:SingleSentence, X_TOPOSOID_TRANSVERSAL_STATE: 
           summary='Automatically detect the language of a text')
 def detectLanguages(knowledgeSentenceSet:KnowledgeSentenceSet, X_TOPOSOID_TRANSVERSAL_STATE: Optional[str] = Header(None, convert_underscores=False)):
     transversalState = TransversalState.parse_raw(X_TOPOSOID_TRANSVERSAL_STATE.replace("'", "\""))
-    try:        
+    try:
         knowledgeSentenceSet.premiseList = convertKnowledgeList(knowledgeSentenceSet.premiseList, transversalState)
-        knowledgeSentenceSet.claimList = convertKnowledgeList(knowledgeSentenceSet.claimList, transversalState)        
+        knowledgeSentenceSet.claimList = convertKnowledgeList(knowledgeSentenceSet.claimList, transversalState)
         response = JSONResponse(content=jsonable_encoder(knowledgeSentenceSet))
         LOG.info(f"Lang Detection completed.", transversalState)
         return response
@@ -72,10 +72,10 @@ def detectLanguages(knowledgeSentenceSet:KnowledgeSentenceSet, X_TOPOSOID_TRANSV
         return JSONResponse(content=jsonable_encoder(knowledgeSentenceSet))
 
 
-def detect(knowledge:Knowledge, transversalState):   
+def detect(knowledge:Knowledge, transversalState):
     detectedLanguage:DetectedLanguage = tc.detectLangage(knowledge.sentence)
     knowledge.lang = detectedLanguage.lang
-    LOG.info(f"Input:{knowledge.sentence}, Output:{knowledge.lang}", transversalState)     
+    LOG.info(f"Input:{knowledge.sentence}, Output:{knowledge.lang}", transversalState)
     return knowledge
 
 def convertKnowledgeList(knowledges:List[str], transversalState):
